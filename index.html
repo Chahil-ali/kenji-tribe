@@ -50,10 +50,13 @@ footer{font-size:13px;opacity:.9;margin-top:24px}
 /* backup */
 #help{display:none;position:fixed;z-index:20;inset:0;background:#0009;align-items:flex-end;justify-content:center;padding:14px}
 #help.on{display:flex}
-#help>div{width:100%;max-width:440px;background:#fff;color:var(--ink);border:5px solid var(--ink);border-radius:28px;padding:18px;display:grid;gap:13px;text-align:center;animation:up .3s both}
-#help p{font-size:17px;line-height:1.6}
+#help>div{max-height:100%;overflow:auto;width:100%;max-width:440px;background:#fff;color:var(--ink);border:5px solid var(--ink);border-radius:28px;padding:18px;display:grid;gap:13px;text-align:center;animation:up .3s both}
+#help h3{font-size:23px}#help p{font-size:17px;line-height:1.5}
+.step{display:flex;align-items:center;gap:12px;text-align:start;font-weight:700}.step em{flex:none;font-style:normal;width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:var(--gold);border:3px solid var(--ink);font-weight:900}.step small{display:block;font-size:13px;font-weight:500}
+.dots{display:inline-block;background:var(--ink);color:#fff;border-radius:10px;padding:0 9px;letter-spacing:2px}.or{opacity:.65;font-weight:700}
+#up{display:none;position:fixed;z-index:21;top:8px;right:14px;font-size:44px;animation:bob .7s ease-in-out infinite alternate}#up.on{display:block}@keyframes bob{to{transform:translateY(14px)}}
 #help a,#help button{display:grid;place-items:center;min-height:58px;border-radius:19px;border:4px solid var(--ink);background:#e5f0ff;color:var(--ink);font-family:inherit;font-size:18px;font-weight:800;text-decoration:none;box-shadow:0 4px 0 var(--ink);cursor:pointer}
-#help a{background:linear-gradient(#6be065,#2a8f3a);color:#fff}#help #x{min-height:46px;background:none;border:0;box-shadow:none;font-size:16px}
+#help a{display:flex;align-items:center;justify-content:center}#help #x{min-height:46px;background:none;border:0;box-shadow:none;font-size:16px}
 @keyframes spin{to{transform:rotate(1turn)}}@keyframes pop{from{transform:scale(0)}}@keyframes up{from{transform:translateY(60%);opacity:0}}
 @keyframes beat{0%,60%,100%{transform:scale(1)}72%{transform:scale(1.03)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -88,25 +91,36 @@ footer{font-size:13px;opacity:.9;margin-top:24px}
 <a class="app" id="ios" href="https://apps.apple.com/app/id6843828924"><img src="icon.png" alt=""><div><b>حمّل اللعبة فابور</b><span>آيفون وآيباد · <bdi>App Store</bdi></span></div><i>⬇️</i></a>
 <a class="other" id="web" href="https://play.kenjitribe.com/">ما عندكش آيفون؟ لعبها فالمتصفح</a>
 </div></div>
-<div id="help" role="dialog" aria-label="مساعدة"><div>
-<p><b>ما تحلّش <bdi>App Store</bdi>؟</b><br>جرّب من هنا:</p>
-<a id="saf" href="x-safari-https://apps.apple.com/app/id6843828924"><span>حلّ فـ <bdi>Safari</bdi></span></a>
+<div id="help" role="dialog" aria-label="كيفاش تحمّل اللعبة"><div>
+<h3>باش تحلّ App Store 👇</h3>
+<p class="step"><em>1</em><span>كليكي على <b class="dots">•••</b> الفوق فالشاشة</span></p>
+<p class="step"><em>2</em><span>ختار <b><bdi>Open in external browser</bdi></b><small>«فتح في متصفح خارجي» / <bdi>Ouvrir dans le navigateur</bdi></small></span></p>
+<p class="step"><em>3</em><span><bdi>App Store</bdi> غادي يتحلّ 🎲</span></p>
+<p class="or">ولا</p>
+<a id="find" href="x-web-search://?Kenji%20Tribe%20App%20Store">قلّب عليها فـ&nbsp;<bdi>Safari</bdi></a>
 <button id="copy" type="button">نسخ الرابط</button>
-<p>ولا قلّب فـ <bdi>App Store</bdi> على <b><bdi>Kenji Tribe</bdi></b></p>
 <button id="x" type="button">سدّ</button>
 </div></div>
+<div id="up" aria-hidden="true">⬆️</div>
 <script>
 (function(){
 var URL_="https://apps.apple.com/app/id6843828924",ua=navigator.userAgent,$=function(i){return document.getElementById(i)};
 var iOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
-// iPhone: call the App Store app straight from the tap. The page stays, so there is never an empty screen.
-if(iOS)$("ios").addEventListener("click",function(e){
-  e.preventDefault();var left=false,out=function(){left=true};
-  document.addEventListener("visibilitychange",function(){if(document.hidden)out()});addEventListener("pagehide",out);addEventListener("blur",out);
-  location.href="itms-apps://apps.apple.com/app/id6843828924";
-  setTimeout(function(){if(!left)$("help").classList.add("on")},1800);
-});
-$("x").onclick=function(){$("help").classList.remove("on")};
+var app=/Instagram|FBAN|FBAV|FB_IAB|Messenger|Threads|Barcelona|TikTok|musical_ly|Bytedance|Snapchat/i.test(ua),left=false,out=function(){left=true};
+document.addEventListener("visibilitychange",function(){if(document.hidden)out()});addEventListener("pagehide",out);
+var help=function(on){$("help").classList.toggle("on",on);$("up").classList.toggle("on",on)};
+if(iOS&&app){
+  // Browsers inside apps block App Store links, so the tap first tries to leave for a real browser; if that fails, show the sure way.
+  $("ios").addEventListener("click",function(e){
+    e.preventDefault();left=false;
+    var ways=["x-safari-"+URL_].concat(/Instagram/i.test(ua)?["instagram://extbrowser/?url="+encodeURIComponent(URL_)]:[],["googlechromes"+URL_.slice(5)]),i=0;
+    (function next(){if(left)return;if(i<ways.length){location.href=ways[i++];setTimeout(next,450)}else help(true)})();
+  });
+}else if(iOS){
+  // Real Safari (people arrive here from the ••• menu): go to the App Store once, by itself. The button is a normal link.
+  try{if(!sessionStorage.k){sessionStorage.k=1;setTimeout(function(){location.href=URL_},500)}}catch(_){}
+}
+$("x").onclick=function(){help(false)};
 $("copy").onclick=function(){
   var b=this,ok=function(){b.textContent="تنسخ ✅ لصقو فـ Safari"},old=function(){var t=document.createElement("textarea");t.value=URL_;document.body.appendChild(t);t.select();t.setSelectionRange(0,99);try{document.execCommand("copy")&&ok()}catch(_){}t.remove()};
   navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(URL_).then(ok,old):old();
