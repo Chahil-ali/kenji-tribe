@@ -4,64 +4,114 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kenji Tribe | لعبة كينجي</title>
-<meta name="description" content="رمي النرد، بني، بدّل، وحضي راسك من الشفار. فابور.">
-<meta property="og:title" content="Kenji Tribe 🎲">
-<meta property="og:description" content="رمي النرد، بني، بدّل، وحضي راسك من الشفار. فابور.">
+<meta name="description" content="رمي النرد، بني، بدّل، وحضي راسك من الشفار. فابور على App Store.">
+<meta property="og:title" content="Kenji Tribe 🎲 لعبة كينجي">
+<meta property="og:description" content="فابور على App Store">
 <meta property="og:image" content="https://chahil-ali.github.io/kenji-tribe/share.jpg">
 <meta property="og:url" content="https://chahil-ali.github.io/kenji-tribe/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b5fae">
+<meta name="theme-color" content="#0e6fc0">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <style>
+:root{--ink:#24141f;--gold:#ffc93c}
 *{box-sizing:border-box;margin:0}
-body{min-height:100vh;min-height:100svh;background:#0b5fae linear-gradient(#6ccaf2,#1583cf 45%,#084a92) fixed;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#fff;display:flex;justify-content:center}
-main{width:100%;max-width:440px;padding:18px 18px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:13px;text-align:center}
-.cover{width:100%;height:29svh;min-height:170px;object-fit:cover;object-position:50% 45%;border-radius:26px;border:5px solid #24141f;box-shadow:0 10px 24px #0006}
-.logo{height:15svh;min-height:92px;width:auto;margin-bottom:-4px;filter:drop-shadow(0 5px 6px #0005)}
-h1{font-size:23px;line-height:1.5;text-shadow:0 2px 0 #24141f}
-a.b,button.b{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:74px;padding:9px 14px;border-radius:24px;border:5px solid #24141f;color:#fff;font-family:inherit;font-size:22px;font-weight:800;line-height:1.35;text-decoration:none;box-shadow:0 7px 0 #24141f;cursor:pointer}
-a.b small,button.b small{font-size:14px;font-weight:600}
-a.b:active,button.b:active{transform:translateY(5px);box-shadow:0 2px 0 #24141f}
-.ios{background:linear-gradient(#5fd35b,#2a8f3a)}
-.web{background:linear-gradient(#ffc93c,#f08a12);color:#24141f!important}
-#help{display:none;width:100%;background:#fff;color:#24141f;border-radius:22px;border:5px solid #24141f;padding:15px;gap:11px;flex-direction:column}
-#help.on{display:flex}#help p{font-size:16px;line-height:1.7}#help .b{min-height:56px;font-size:17px;background:#e8f1ff;color:#24141f;box-shadow:0 4px 0 #24141f}
-footer{font-size:13px;opacity:.9}footer a{color:#fff}
+html{background:#0a4f9c}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#fff;overflow-x:hidden;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+main{max-width:460px;margin:auto;padding:0 16px;text-align:center}
+/* first screen */
+.hero{position:relative;width:100vw;margin-inline:calc(50% - 50vw);height:calc(100svh - 146px - env(safe-area-inset-bottom));min-height:400px;max-height:660px;overflow:hidden;background:#1583cf;display:flex;flex-direction:column;align-items:center}
+.rays{position:absolute;left:50%;top:56%;width:2600px;height:2600px;margin:-1300px;background:repeating-conic-gradient(#2b9be6 0 10deg,#1583cf 10deg 20deg);animation:spin 70s linear infinite}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(transparent,#0a4f9c);z-index:3}
+.logo{position:relative;z-index:4;height:17%;min-height:76px;margin-top:14px;filter:drop-shadow(0 5px 5px #0005);animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.phone{position:relative;z-index:2;margin-top:10px;flex:1 0 0;min-height:0;aspect-ratio:9/16;height:0;width:auto;border:8px solid #18121d;border-radius:34px;background:#18121d;overflow:hidden;box-shadow:0 0 0 3px #57485f,0 18px 34px #0007;animation:up .6s .1s cubic-bezier(.2,1.3,.4,1) both}
+.phone video{width:100%;height:100%;object-fit:cover;display:block}
+.side{position:absolute;z-index:4;filter:drop-shadow(0 7px 6px #0005)}
+.kenji{height:36%;bottom:8px;right:max(2%,calc(50% - 225px));animation:up .6s .3s cubic-bezier(.2,1.5,.4,1) both}
+.thief{height:27%;bottom:12px;left:max(3%,calc(50% - 215px));animation:up .6s .45s cubic-bezier(.2,1.5,.4,1) both}
+.d1{width:58px;top:29%;left:max(5%,calc(50% - 200px));rotate:-14deg;animation:pop .5s .5s cubic-bezier(.2,1.8,.4,1) both}
+.d2{width:50px;top:24%;right:max(5%,calc(50% - 200px));rotate:16deg;animation:pop .5s .6s cubic-bezier(.2,1.8,.4,1) both}
+/* always on screen */
+.bar{position:fixed;z-index:9;inset:auto 0 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#0a4f9c;border-top:4px solid var(--ink)}
+.bar>div{max-width:428px;margin:auto}
+.app{display:flex;align-items:center;gap:13px;width:100%;min-height:82px;padding:9px 14px;border-radius:26px;border:5px solid var(--ink);background:linear-gradient(#6be065,#2a8f3a);box-shadow:0 7px 0 var(--ink),inset 0 4px 0 #fff5;color:#fff;text-decoration:none;text-align:start;animation:beat 1.8s 1.2s ease-in-out infinite}
+.app img{width:54px;height:54px;border-radius:13px;border:3px solid var(--ink);flex:none}
+.app b{display:block;font-size:clamp(21px,6.3vw,26px);line-height:1.25;text-shadow:0 2px 0 #0005}
+.app span{font-size:14px;font-weight:600}
+.app i{margin-inline-start:auto;font-style:normal;font-size:30px}
+.app:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ink);animation:none}
+.other{display:block;text-align:center;margin-top:17px;color:#fff;font-size:15px;font-weight:600;text-underline-offset:4px;padding:2px}
+/* below */
+h2{font-size:26px;margin:26px 0 14px;text-shadow:0 2px 0 var(--ink)}
+.cards{display:flex;justify-content:center;gap:7px;margin-top:18px}.cards img{width:17.5%;max-width:72px;filter:drop-shadow(0 5px 4px #0005)}.cards img:nth-child(odd){rotate:-5deg}.cards img:nth-child(even){rotate:5deg;translate:0 6px}
+ol,ul{list-style:none;padding:0;display:grid;gap:11px;text-align:start}
+li{display:flex;align-items:center;gap:13px;background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:22px;padding:12px 14px;font-size:17px;line-height:1.5;font-weight:700;box-shadow:0 5px 0 var(--ink)}
+li em{flex:none;font-style:normal;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:var(--gold);border:3px solid var(--ink);font-size:23px;font-weight:900}
+footer{font-size:13px;opacity:.9;margin-top:24px}
+/* backup */
+#help{display:none;position:fixed;z-index:20;inset:0;background:#0009;align-items:flex-end;justify-content:center;padding:14px}
+#help.on{display:flex}
+#help>div{width:100%;max-width:440px;background:#fff;color:var(--ink);border:5px solid var(--ink);border-radius:28px;padding:18px;display:grid;gap:13px;text-align:center;animation:up .3s both}
+#help p{font-size:17px;line-height:1.6}
+#help a,#help button{display:grid;place-items:center;min-height:58px;border-radius:19px;border:4px solid var(--ink);background:#e5f0ff;color:var(--ink);font-family:inherit;font-size:18px;font-weight:800;text-decoration:none;box-shadow:0 4px 0 var(--ink);cursor:pointer}
+#help a{background:linear-gradient(#6be065,#2a8f3a);color:#fff}#help #x{min-height:46px;background:none;border:0;box-shadow:none;font-size:16px}
+@keyframes spin{to{transform:rotate(1turn)}}@keyframes pop{from{transform:scale(0)}}@keyframes up{from{transform:translateY(60%);opacity:0}}
+@keyframes beat{0%,60%,100%{transform:scale(1)}72%{transform:scale(1.03)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
 <main>
+<section class="hero">
+<div class="rays"></div>
 <img class="logo" src="title.webp" alt="Kenji Tribe">
-<img class="cover" src="cover.jpg" alt="" width="900" height="600">
-<h1>رمي النرد، بني، بدّل…<br>وحضي راسك من الشفار 👀</h1>
-<a class="b ios" id="ios" href="https://apps.apple.com/app/id6843828924">📲 آيفون وآيباد<small>فابور على <bdi>App Store</bdi></small></a>
-<div id="help" role="status">
-<p><b>ما تحلّش App Store؟</b> جرّب وحدة من هادو:</p>
-<a class="b" id="saf" href="x-safari-https://apps.apple.com/app/id6843828924">حلّ فـ Safari</a>
-<button class="b" id="copy" type="button">نسخ الرابط</button>
-<p>ولا حلّ App Store وقلّب على <b><bdi>Kenji Tribe</bdi></b></p>
-</div>
-<a class="b web" id="web" href="https://play.kenjitribe.com/">🤖 أندرويد ولا PC<small>لعب دابا فالمتصفح، بلا تحميل</small></a>
-<footer>فابور · <bdi>16+</bdi></footer>
+<div class="phone"><video src="game.mp4" poster="game.jpg" autoplay muted loop playsinline aria-label="اللعبة ديال بصح"></video></div>
+<img class="side d1" src="die1.webp" alt=""><img class="side d2" src="die2.webp" alt="">
+<img class="side kenji" src="kenji.webp" alt="كينجي"><img class="side thief" src="bandit.webp" alt="الشفار">
+</section>
+<div class="cards"><img src="c-lumber.webp" alt="خشب"><img src="c-brick.webp" alt="طوب"><img src="c-wool.webp" alt="صوف"><img src="c-grain.webp" alt="زرع"><img src="c-ore.webp" alt="حديد"></div>
+<h2>كيفاش تولّي الزعيم؟</h2>
+<ol>
+<li><em>1</em>رمي النرد وجمع الخشب والطوب والزرع</li>
+<li><em>2</em>بني الطرقان والخيام والمدن</li>
+<li><em>3</em>بدّل مع الآخرين، وحضي راسك من الشفار</li>
+<li><em>👑</em>وصل لـ10 نقاط هو اللول وتولّي الزعيم</li>
+</ol>
+<h2>علاش غادي تعجبك؟</h2>
+<ul>
+<li><em>🇲🇦</em>بالدارجة ديالنا</li>
+<li><em>👥</em>لعب مع صحابك فبيت خاص بيكم</li>
+<li><em>📴</em>ولا لعب بوحدك، حتى بلا إنترنت</li>
+</ul>
+<footer><bdi>Kenji Tribe</bdi> · فابور · <bdi>16+</bdi></footer>
 </main>
+<div class="bar"><div>
+<a class="app" id="ios" href="https://apps.apple.com/app/id6843828924"><img src="icon.png" alt=""><div><b>حمّل اللعبة فابور</b><span>آيفون وآيباد · <bdi>App Store</bdi></span></div><i>⬇️</i></a>
+<a class="other" id="web" href="https://play.kenjitribe.com/">ما عندكش آيفون؟ لعبها فالمتصفح</a>
+</div></div>
+<div id="help" role="dialog" aria-label="مساعدة"><div>
+<p><b>ما تحلّش <bdi>App Store</bdi>؟</b><br>جرّب من هنا:</p>
+<a id="saf" href="x-safari-https://apps.apple.com/app/id6843828924"><span>حلّ فـ <bdi>Safari</bdi></span></a>
+<button id="copy" type="button">نسخ الرابط</button>
+<p>ولا قلّب فـ <bdi>App Store</bdi> على <b><bdi>Kenji Tribe</bdi></b></p>
+<button id="x" type="button">سدّ</button>
+</div></div>
 <script>
 (function(){
 var URL_="https://apps.apple.com/app/id6843828924",ua=navigator.userAgent,$=function(i){return document.getElementById(i)};
-var iOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),phone=iOS||/Android/i.test(ua);
-var help=function(){$("help").classList.add("on")};
-// Android and PC: the browser game comes first
-if(!iOS)$("ios").parentNode.insertBefore($("web"),$("ios"));
-// iPhone: call the App Store app directly from the tap. This page stays here, so there is never an empty screen.
+var iOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+// iPhone: call the App Store app straight from the tap. The page stays, so there is never an empty screen.
 if(iOS)$("ios").addEventListener("click",function(e){
   e.preventDefault();var left=false,out=function(){left=true};
   document.addEventListener("visibilitychange",function(){if(document.hidden)out()});addEventListener("pagehide",out);addEventListener("blur",out);
   location.href="itms-apps://apps.apple.com/app/id6843828924";
-  setTimeout(function(){if(!left)help()},1800);
+  setTimeout(function(){if(!left)$("help").classList.add("on")},1800);
 });
-$("copy").addEventListener("click",function(){
-  var b=this,ok=function(){b.textContent="تنسخ ✅ لصقو فـ Safari"},old=function(){var t=document.createElement("textarea");t.value=URL_;document.body.appendChild(t);t.select();t.setSelectionRange(0,99);try{document.execCommand("copy")&&ok()}catch(_){ }t.remove()};
+$("x").onclick=function(){$("help").classList.remove("on")};
+$("copy").onclick=function(){
+  var b=this,ok=function(){b.textContent="تنسخ ✅ لصقو فـ Safari"},old=function(){var t=document.createElement("textarea");t.value=URL_;document.body.appendChild(t);t.select();t.setSelectionRange(0,99);try{document.execCommand("copy")&&ok()}catch(_){}t.remove()};
   navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(URL_).then(ok,old):old();
-});
+};
+var v=document.querySelector("video"),go=function(){var p=v.play();p&&p.catch(function(){})};go();addEventListener("touchstart",go,{once:true,passive:true});
 })();
 </script>
 </body>
