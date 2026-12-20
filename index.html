@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kenji Tribe | لعبة كينجي</title>
+<meta name="description" content="رمي النرد، بني، بدّل، وحضي راسك من الشفار. فابور.">
+<meta property="og:title" content="Kenji Tribe 🎲">
+<meta property="og:description" content="رمي النرد، بني، بدّل، وحضي راسك من الشفار. فابور.">
+<meta property="og:image" content="https://chahil-ali.github.io/kenji-tribe/share.jpg">
+<meta property="og:url" content="https://chahil-ali.github.io/kenji-tribe/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b5fae">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100svh;background:#0b5fae linear-gradient(#6ccaf2,#1583cf 45%,#084a92) fixed;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#fff;display:flex;justify-content:center}
+main{width:100%;max-width:440px;padding:18px 18px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:13px;text-align:center}
+.cover{width:100%;height:29svh;min-height:170px;object-fit:cover;object-position:50% 45%;border-radius:26px;border:5px solid #24141f;box-shadow:0 10px 24px #0006}
+.logo{height:15svh;min-height:92px;width:auto;margin-bottom:-4px;filter:drop-shadow(0 5px 6px #0005)}
+h1{font-size:23px;line-height:1.5;text-shadow:0 2px 0 #24141f}
+a.b,button.b{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:74px;padding:9px 14px;border-radius:24px;border:5px solid #24141f;color:#fff;font-family:inherit;font-size:22px;font-weight:800;line-height:1.35;text-decoration:none;box-shadow:0 7px 0 #24141f;cursor:pointer}
+a.b small,button.b small{font-size:14px;font-weight:600}
+a.b:active,button.b:active{transform:translateY(5px);box-shadow:0 2px 0 #24141f}
+.ios{background:linear-gradient(#5fd35b,#2a8f3a)}
+.web{background:linear-gradient(#ffc93c,#f08a12);color:#24141f!important}
+#help{display:none;width:100%;background:#fff;color:#24141f;border-radius:22px;border:5px solid #24141f;padding:15px;gap:11px;flex-direction:column}
+#help.on{display:flex}#help p{font-size:16px;line-height:1.7}#help .b{min-height:56px;font-size:17px;background:#e8f1ff;color:#24141f;box-shadow:0 4px 0 #24141f}
+footer{font-size:13px;opacity:.9}footer a{color:#fff}
+</style>
+</head>
+<body>
+<main>
+<img class="logo" src="title.webp" alt="Kenji Tribe">
+<img class="cover" src="cover.jpg" alt="" width="900" height="600">
+<h1>رمي النرد، بني، بدّل…<br>وحضي راسك من الشفار 👀</h1>
+<a class="b ios" id="ios" href="https://apps.apple.com/app/id6843828924">📲 آيفون وآيباد<small>فابور على <bdi>App Store</bdi></small></a>
+<div id="help" role="status">
+<p><b>ما تحلّش App Store؟</b> جرّب وحدة من هادو:</p>
+<a class="b" id="saf" href="x-safari-https://apps.apple.com/app/id6843828924">حلّ فـ Safari</a>
+<button class="b" id="copy" type="button">نسخ الرابط</button>
+<p>ولا حلّ App Store وقلّب على <b><bdi>Kenji Tribe</bdi></b></p>
+</div>
+<a class="b web" id="web" href="https://play.kenjitribe.com/">🤖 أندرويد ولا PC<small>لعب دابا فالمتصفح، بلا تحميل</small></a>
+<footer>فابور · <bdi>16+</bdi></footer>
+</main>
+<script>
+(function(){
+var URL_="https://apps.apple.com/app/id6843828924",ua=navigator.userAgent,$=function(i){return document.getElementById(i)};
+var iOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),phone=iOS||/Android/i.test(ua);
+var help=function(){$("help").classList.add("on")};
+// Android and PC: the browser game comes first
+if(!iOS)$("ios").parentNode.insertBefore($("web"),$("ios"));
+// iPhone: call the App Store app directly from the tap. This page stays here, so there is never an empty screen.
+if(iOS)$("ios").addEventListener("click",function(e){
+  e.preventDefault();var left=false,out=function(){left=true};
+  document.addEventListener("visibilitychange",function(){if(document.hidden)out()});addEventListener("pagehide",out);addEventListener("blur",out);
+  location.href="itms-apps://apps.apple.com/app/id6843828924";
+  setTimeout(function(){if(!left)help()},1800);
+});
+$("copy").addEventListener("click",function(){
+  var b=this,ok=function(){b.textContent="تنسخ ✅ لصقو فـ Safari"},old=function(){var t=document.createElement("textarea");t.value=URL_;document.body.appendChild(t);t.select();t.setSelectionRange(0,99);try{document.execCommand("copy")&&ok()}catch(_){ }t.remove()};
+  navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(URL_).then(ok,old):old();
+});
+})();
+</script>
+</body>
+</html>
